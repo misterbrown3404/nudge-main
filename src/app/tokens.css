@@ -1,0 +1,89 @@
+/* Nudge working design tokens. Import once in the application's global CSS. */
+:root {
+  color-scheme: light;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 1rem;
+  --font-small: 0.875rem;
+  --font-meta: 0.75rem;
+  --font-card: 1.125rem;
+  --font-section: 1.25rem;
+  --font-page: 1.75rem;
+  --line-body: 1.5;
+  --line-title: 1.15;
+  --color-canvas: #f8f9f5;
+  --color-surface: #ffffff;
+  --color-text: #152034;
+  --color-muted: #5d6876;
+  --color-primary: #cff240;
+  --color-on-primary: #152034;
+  --color-primary-hover: #bfe128;
+  --color-accent: #e1dcff;
+  --color-on-accent: #152034;
+  --color-decoration-purple: #6f69ff;
+  --color-secondary: #5944df;
+  --color-on-secondary: #ffffff;
+  --color-dark: #152034;
+  --color-on-dark: #ffffff;
+  --color-muted-on-dark: #d3dae3;
+  --color-track-on-dark: #384b65;
+  --color-avatar-peach: #ffc2b1;
+  --color-avatar-blue: #ade0ff;
+  --color-avatar-lavender: #e1dcff;
+  --color-border: #e8eae3;
+  --color-input-border: #7b887b;
+  --color-focus: #5944df;
+  --color-verified: #166534;
+  --color-verified-bg: #f0fdf4;
+  --color-pending: #854d0e;
+  --color-pending-bg: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-review: #6b21a8;
+  --color-review-bg: #faf5ff;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-featured: 1.5rem;
+  --radius-pill: 999px;
+  --content-max: 75rem;
+  --measure-prose: 65ch;
+  --page-padding: 1rem;
+  --target-min: 2.75rem;
+  --shadow-card: 0 0.25rem 1.25rem rgb(21 32 52 / 0.05);
+  --motion-control: 160ms;
+  --motion-panel: 240ms;
+  --motion-celebration: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --font-section: 1.5rem;
+    --font-page: 2.25rem;
+    --page-padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root { --page-padding: 2rem; }
+}
+
+/* Motion implemented by components must also remove travel and scaling. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-control: 0ms;
+    --motion-panel: 0ms;
+    --motion-celebration: 0ms;
+  }
+  html { scroll-behavior: auto; }
+}
