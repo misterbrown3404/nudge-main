@@ -1,6 +1,6 @@
-# Nudge landing page
+# Nudge frontend preview
 
-Next.js App Router, React, and TypeScript. The first release is an exported landing page with a small device-local goal starter. It describes the product direction without claiming that account services, live verification, AI, publishing, or payments are connected.
+Next.js App Router, React, and TypeScript. The static preview includes the landing page, a device-local goal starter, and an integrations directory at `/integrations/`. It describes the product direction without claiming that account services, live verification, AI, publishing, or payments are connected.
 
 ## Run
 
@@ -21,18 +21,23 @@ npm run test:e2e
 
 Browser tests serve the production export on port 3100. On macOS they use an installed Google Chrome. On other platforms, install Playwright's Chromium or set `PLAYWRIGHT_CHROME_PATH` to an approved browser executable. Python 3 is used only to serve static files during tests.
 
-The suite checks category tabs and keyboard navigation, a saved/restored local draft, escaped SVG card download, storage failure, mobile navigation and overflow at 320/390/768/1440px, FAQ interaction, reduced motion, and automated axe accessibility checks. Automated checks are not a complete accessibility audit.
+The suite checks landing interactions, saved/restored local drafts, SVG card downloads, integration filtering/search, Todoist preference persistence/removal, provider requirements, storage failures, keyboard focus, layouts at 320/390/768/1440px, reduced motion, and automated axe accessibility checks on pages and integration settings. Automated checks are not a complete accessibility audit.
 
 ## Implementation
 
 - `src/app/page.tsx`: server-rendered page narrative and product illustrations.
 - `src/components/landing-interactions.tsx`: isolated client interactions and native dialog.
 - `src/lib/goals.ts`: typed illustrative category plans.
+- `src/app/integrations/`: integration route, metadata, responsive styles, and motion.
+- `src/components/integrations-hub.tsx`: searchable directory and configuration drawer.
+- `src/lib/integrations.ts`: categorized provider catalog and non-secret preference validation.
 - `src/app/globals.css`: responsive layout, component styling, and CSS motion.
 - `src/app/tokens.css`: application copy of the project design tokens; keep synchronized with `../design/tokens.css`.
 - `next/font/local` loads the bundled Manrope and Space Grotesk Latin variable fonts. Their licenses are included in the corresponding Fontsource packages. No runtime Google Fonts request is required.
 
 The starter stores a draft under `nudge.goal-draft.v1` in this browser. It does not transmit the draft, create an account, publish progress, or charge money. Exported cards represent a starting intention, not verified achievement.
+
+The integrations page presents 15 provider options across coding, gym, and learning, with Todoist featured. Its configuration drawer stores project filters, daily targets, category, and friend-review preference under `nudge.integration-preferences.v1` on this device. These are planning preferences, not credentials or live connections. Native-only and research candidates show requirements without offering a connection. Actual OAuth, server-side token handling, account-ownership checks, provider access approvals, and verification adapters remain future work.
 
 ## Hosting
 
