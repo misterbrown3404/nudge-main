@@ -288,8 +288,7 @@ async function ensureUpcomingOccurrences(executor, schedule, now = new Date()) {
   );
 }
 
-export function createApp() {
-  const app = express();
+export function createApp(app = express()) {
   app.disable('x-powered-by');
   app.use('/api', (req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' });
