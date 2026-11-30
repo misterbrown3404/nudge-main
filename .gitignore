@@ -1,15 +1,16 @@
 node_modules/
 .next/
 out/
+public/_next/
+public/**/index.html
+public/404.html
 .sites-runtime/
 playwright-report/
 test-results/
 .env*
 !.env.example
-*.tsbuildinfo
-.DS_Store
-
-# Local credentials and private keys
 *.pem
 *.PEM
 *.key
+*.tsbuildinfo
+.DS_Store

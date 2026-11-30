@@ -21,7 +21,7 @@ The development URL is http://127.0.0.1:3000. `NEXT_PUBLIC_AUTH_ENABLED=true` is
 ## Static preview (no backend)
 
 ```sh
-npm run build        # writes out/; liveAccounts=false, no API calls
+npm run build        # writes out/ and Vercel's public/ export; no API calls
 ```
 
 This export is used for the private Sites preview and for browser tests.
@@ -137,7 +137,7 @@ Secrets (`MYSQL_*`, `OAUTH_COOKIE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SE
 
 ## Hosting
 
-`npm run build` writes `out/`. The `.openai/hosting.json` identity belongs to the private Sites preview; preserve it for subsequent preview updates. Production application infrastructure remains the proposal in the parent `BUILD_PLAN.md`.
+`npm run build` writes `out/` and copies the static export into `public/` for Vercel's CDN. It resets `public/` to the checked-in assets before each build, so repeated builds do not conflict with Next's internal `/_next` route. The `.openai/hosting.json` identity belongs to the private Sites preview; preserve it for subsequent preview updates. Production application infrastructure remains the proposal in the parent `BUILD_PLAN.md`.
 
 Search indexing is disabled while this is a private development preview.
 

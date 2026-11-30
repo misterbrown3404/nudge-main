@@ -4,14 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "next build",
+    "build": "node scripts/build-vercel.mjs",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "db:migrate": "node --env-file-if-exists=.env.local server/migrate.mjs",
     "api": "node --env-file-if-exists=.env.local server/index.mjs",
     "admin:grant": "node --env-file-if-exists=.env.local scripts/grant-admin.mjs",
-    "build:local": "NEXT_PUBLIC_AUTH_ENABLED=true next build",
-    "build:vercel": "node scripts/build-vercel.mjs",
+    "build:local": "NEXT_PUBLIC_AUTH_ENABLED=true node scripts/build-vercel.mjs",
+    "build:vercel": "node scripts/build-vercel.mjs --auth",
     "start:local": "SERVE_STATIC=1 API_PORT=3000 node --env-file-if-exists=.env.local server/index.mjs",
     "test:server": "node --env-file-if-exists=.env.local scripts/test-server.mjs",
     "test:live:community": "node --env-file-if-exists=.env.local scripts/live-community-journey.mjs"
