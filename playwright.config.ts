@@ -15,7 +15,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "python3 -m http.server 3100 --bind 127.0.0.1 --directory out",
+    command: "node -e \"import('express').then(({default:e})=>e().use(e.static('out')).listen(3100,'127.0.0.1'))\"",
     url: "http://127.0.0.1:3100",
     reuseExistingServer: false,
     timeout: 15000,
