@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
   "buildCommand": "npm run build:vercel",
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" }
+  ],
   "crons": [
     {
       "path": "/api/internal/reviewer-sweep",
