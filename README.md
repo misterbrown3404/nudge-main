@@ -137,7 +137,7 @@ Secrets (`MYSQL_*`, `OAUTH_COOKIE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SE
 
 ## Hosting
 
-`npm run build` writes `out/` and copies the static export into `public/` for Vercel's CDN. It resets `public/` to the checked-in assets before each build, so repeated builds do not conflict with Next's internal `/_next` route. The `.openai/hosting.json` identity belongs to the private Sites preview; preserve it for subsequent preview updates. Production application infrastructure remains the proposal in the parent `BUILD_PLAN.md`.
+`npm run build` writes `out/` and copies the static export into `public/` for Vercel's CDN. Commit the generated `public/` export when publishing UI changes; the Express deployment's build summary showed that generated pages were omitted unless present in the source commit. It resets `public/` to the checked-in source assets before each build, so repeated builds do not conflict with Next's internal `/_next` route. The `.openai/hosting.json` identity belongs to the private Sites preview; preserve it for subsequent preview updates. Production application infrastructure remains the proposal in the parent `BUILD_PLAN.md`.
 
 Search indexing is disabled while this is a private development preview.
 

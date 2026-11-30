@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/1ssp38dgy62sb.css","style"]
+:HL["/_next/static/media/manrope_latin_wght_normal-s.p.1p_a2k8qd5zhp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/space_grotesk_latin_wght_normal-s.p.092gko6h6levo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/1cpf70k649nsk.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"dashboard","h":96,"c":"$Q2"}]]
+0:{"b":"LCQk4dxvuM9zstuKaaLTz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
