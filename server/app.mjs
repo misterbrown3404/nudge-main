@@ -25,7 +25,19 @@ import {
   parseGoalSchedule,
 } from './schedule.mjs';
 
-const origin = process.env.APP_ORIGIN || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://127.0.0.1:3000');
+const normalizeOrigin = value => {
+  if (!value) return null;
+  try { return new URL(value.includes('://') ? value : `https://${value}`).origin; } catch { return null; }
+};
+const configuredOrigin = process.env.APP_ORIGIN ? normalizeOrigin(process.env.APP_ORIGIN) : null;
+const productionOrigin = normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+const deploymentOrigin = normalizeOrigin(process.env.VERCEL_URL);
+const branchOrigin = normalizeOrigin(process.env.VERCEL_BRANCH_URL);
+const vercelOrigin = process.env.VERCEL_ENV === 'production'
+  ? productionOrigin || deploymentOrigin
+  : deploymentOrigin || branchOrigin || productionOrigin;
+const origin = configuredOrigin || vercelOrigin || 'http://127.0.0.1:3000';
+const allowedOrigins = [...new Set([origin, configuredOrigin, productionOrigin, deploymentOrigin, branchOrigin].filter(Boolean))];
 const secure = new URL(origin).protocol === 'https:';
 const cookieOptions = { httpOnly: true, secure, sameSite: 'lax', path: '/' };
 const sessionCookie = secure ? '__Host-nudge_session' : 'nudge_session';
@@ -292,7 +304,7 @@ export function createApp(app = express()) {
   app.disable('x-powered-by');
   app.use('/api', (req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' });
-    if (!['GET', 'HEAD'].includes(req.method) && !sameOrigin(req, origin)) return res.status(403).json({ error: 'Request origin was not accepted. Reload and try again.' });
+    if (!['GET', 'HEAD'].includes(req.method) && !sameOrigin(req, allowedOrigins)) return res.status(403).json({ error: 'Request origin was not accepted. Reload and try again.' });
     next();
   });
   app.use('/api', express.json({ limit: '32kb' }));

@@ -18,7 +18,13 @@ export function parseCookies(header = '') {
   return Object.fromEntries(header.split(';').map(part => part.trim().split('=')).filter(part => part.length === 2));
 }
 export function sameOrigin(request, origin) {
-  return request.get('origin') === origin && !['cross-site'].includes(request.get('sec-fetch-site'));
+  const normalize = value => {
+    try { return new URL(value).origin; } catch { return null; }
+  };
+  const requestOrigin = normalize(request.get('origin'));
+  const allowedOrigins = (Array.isArray(origin) ? origin : [origin]).map(normalize).filter(Boolean);
+  return Boolean(requestOrigin && allowedOrigins.includes(requestOrigin))
+    && request.get('sec-fetch-site') !== 'cross-site';
 }
 export function validateProfile(body) {
   if (!body || typeof body !== 'object') return 'Enter your profile details.';
