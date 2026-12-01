@@ -115,6 +115,9 @@ export async function queueDueReviewerReminders(executor, userId) {
 
 export async function dispatchReviewerReminderOutbox(executor, sender, { now = new Date(), batchSize = 20 } = {}) {
   if (!sender?.enabled) return { sent: 0, skipped: 0, failed: 0 };
+  const safeBatchSize = Number.isSafeInteger(batchSize) && batchSize > 0
+    ? Math.min(batchSize, 100)
+    : 20;
   const conn = await executor.getConnection();
   let sent = 0;
   let skipped = 0;
@@ -127,8 +130,8 @@ export async function dispatchReviewerReminderOutbox(executor, sender, { now = n
       `SELECT id FROM nudge_notification_outbox
        WHERE (status = 'pending' AND available_at <= ?)
           OR (status = 'processing' AND locked_until <= ?)
-       ORDER BY created_at, id LIMIT ? FOR UPDATE`,
-      [now, now, batchSize],
+       ORDER BY created_at, id LIMIT ${safeBatchSize} FOR UPDATE`,
+      [now, now],
     );
     events = rows;
     for (const event of events) {

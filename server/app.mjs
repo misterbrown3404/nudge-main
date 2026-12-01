@@ -624,10 +624,19 @@ export function createApp(app = express()) {
                    WHEN c.state = 'submitted' THEN 'awaiting_review'
                    ELSE 'planned' END AS status
        FROM nudge_goal_milestones m
-       LEFT JOIN nudge_check_ins c ON c.id = (
-         SELECT ci.id FROM nudge_check_ins ci WHERE ci.milestone_id = m.id
-         ORDER BY ci.submitted_at DESC LIMIT 1
-       )
+       LEFT JOIN (
+         SELECT ranked.milestone_id, ranked.state, ranked.dispute_status
+         FROM (
+           SELECT ci.milestone_id, ci.state, ci.dispute_status,
+                  ROW_NUMBER() OVER (
+                    PARTITION BY ci.milestone_id
+                    ORDER BY ci.submitted_at DESC, ci.id DESC
+                  ) AS latest_rank
+           FROM nudge_check_ins ci
+           WHERE ci.milestone_id IS NOT NULL
+         ) ranked
+         WHERE ranked.latest_rank = 1
+       ) c ON c.milestone_id = m.id
        WHERE m.goal_id = ? ORDER BY m.position, m.created_at`,
       [goalId],
     );
@@ -1108,7 +1117,6 @@ export function createApp(app = express()) {
     const values = [
       ...(cursor ? [cursor.publishedAt, cursor.publishedAt, cursor.id] : []),
       ...(viewer ? [viewer.id, viewer.id] : []),
-      limit + 1,
     ];
     const [rows] = await db.execute(
       `SELECT s.id AS share_id, s.created_by AS sharer_id, s.feed_published_at,
@@ -1125,7 +1133,7 @@ export function createApp(app = express()) {
          )
          ${cursorSql}
          ${blockSql}
-       ORDER BY s.feed_published_at DESC, s.id DESC LIMIT ?`,
+       ORDER BY s.feed_published_at DESC, s.id DESC LIMIT ${limit + 1}`,
       values,
     );
     const hasMore = rows.length > limit;
@@ -1298,13 +1306,20 @@ export function createApp(app = express()) {
                WHERE c.goal_id = g.id AND c.state = 'confirmed' AND c.dispute_status <> 'open') AS confirmed
        FROM nudge_goals g
        JOIN nudge_goal_members gm ON gm.goal_id = g.id
-       LEFT JOIN nudge_goal_schedules gs ON gs.id = (
-         SELECT active.id FROM nudge_goal_schedules active
-         WHERE active.goal_id = g.id AND active.user_id = gm.user_id
-           AND active.effective_from <= UTC_DATE()
-           AND (active.effective_to IS NULL OR active.effective_to >= UTC_DATE())
-         ORDER BY active.effective_from DESC, active.version DESC LIMIT 1
-       )
+       LEFT JOIN (
+         SELECT active.goal_id, active.user_id, active.weekday_mask, active.due_time,
+                active.timezone, active.effective_from, active.end_date
+         FROM nudge_goal_schedules active
+         JOIN (
+           SELECT goal_id, user_id, MAX(effective_from) AS effective_from
+           FROM nudge_goal_schedules
+           WHERE effective_from <= UTC_DATE()
+             AND (effective_to IS NULL OR effective_to >= UTC_DATE())
+           GROUP BY goal_id, user_id
+         ) latest ON latest.goal_id = active.goal_id
+                 AND latest.user_id = active.user_id
+                 AND latest.effective_from = active.effective_from
+       ) gs ON gs.goal_id = g.id AND gs.user_id = gm.user_id
        WHERE gm.user_id = ? ORDER BY g.created_at DESC`,
       [req.user.id],
     );

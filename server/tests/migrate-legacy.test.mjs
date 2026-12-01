@@ -18,6 +18,7 @@ test('migration preserves legacy check-in and reviewer history', async () => {
     ...(process.env.MYSQL_SOCKET ? { socketPath: process.env.MYSQL_SOCKET } : {}),
     user: process.env.MYSQL_USER || 'root',
     password: process.env.MYSQL_PASSWORD ?? '',
+    ...(process.env.MYSQL_SSL === 'true' ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {}),
     charset: 'utf8mb4',
   };
   const admin = await mysql.createConnection(options);
